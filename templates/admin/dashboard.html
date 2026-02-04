@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<section class="admin-dashboard">
+    <h1>Admin Panel</h1>
+
+    <div class="admin-actions">
+        <a href="{{ url_for('admin_messages') }}" class="admin-card">
+            📨 Contact Messages
+        </a>
+
+        <a href="{{ url_for('add_course') }}" class="admin-card">
+            ➕ Add Course
+        </a>
+
+    </div>
+</section>
+{% endblock %}

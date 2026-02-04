@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Admin - Messages{% endblock %}
+
+{% block content %}
+<h1>Contact Messages</h1>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Message</th>
+    </tr>
+
+    {% for msg in messages %}
+    <tr>
+        <td>{{ msg[1] }}</td>
+        <td>{{ msg[2] }}</td>
+        <td>{{ msg[3] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}{% if edit %}Edit{% else %}Add{% endif %}Course{% endblock %}
+
+{% block content %}
+<h2>{%  if edit %}Edit{% else %}{% endif %}Course</h2>
+
+<form method="POST">
+    <label>Title</label>
+    <input type="text" name="title" required value="{{ course[0] if course else '' }}">
+
+    <label>Description</label>
+    <textarea name="description" required>{{ course[1] if course else '' }}</textarea>
+
+    <label>Level</label>
+    <input type="text" name="level" required value="{{ course[2] if course else '' }}">
+
+    <label>Duration</label>
+    <input type="text" name="duration" required value="{{ course[3] if course else '' }}">
+
+    <button type="submit">{% if edit %}Update{% else %}Add{% endif %} Course</button>
+</form>
+{% endblock %}
